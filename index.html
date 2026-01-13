@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Is Your Best Friend</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'VT323', monospace;
+            background: linear-gradient(135deg, #e8e8e8 0%, #dce8dc 50%, #d0ddd0 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #2d2d2d;
+        }
+        
+        .container {
+            max-width: 95%;
+            width: 100%;
+            text-align: center;
+        }
+        
+        /* Retro banner */
+        .banner {
+            background: linear-gradient(90deg, #10a37f, #1a7f64, #10a37f);
+            border: 4px solid #0d8a6a;
+            border-radius: 8px;
+            padding: 20px 40px;
+            margin-bottom: 30px;
+            box-shadow: 
+                0 4px 15px rgba(16, 163, 127, 0.4),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 20px rgba(16, 163, 127, 0.5),
+                            inset 0 0 20px rgba(0, 0, 0, 0.3);
+            }
+            to {
+                box-shadow: 0 0 40px rgba(16, 163, 127, 0.8),
+                            inset 0 0 20px rgba(0, 0, 0, 0.3);
+            }
+        }
+        
+        .banner h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.8rem;
+            color: #ffffff;
+            text-shadow: 
+                3px 3px 0 #0d7a5f,
+                -1px -1px 0 #0d7a5f;
+            letter-spacing: 2px;
+        }
+        
+        .banner .subtitle {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            color: #c8f7e8;
+        }
+        
+        /* Main message */
+        .message-box {
+            background: #f5f3f0;
+            border: 3px dashed #3d9970;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .message-box::before {
+            content: ">>> ";
+            color: #10a37f;
+        }
+        
+        .message-box h2 {
+            font-size: 2rem;
+            color: #c44d4d;
+            display: inline;
+            text-shadow: 1px 1px 0 #8b3a3a;
+        }
+        
+        /* Robot ASCII art */
+        .robot-art {
+            font-family: 'VT323', monospace;
+            font-size: 0.7rem;
+            color: #0d8a6a;
+            white-space: pre;
+            line-height: 1.1;
+            margin: 20px auto;
+            text-shadow: 1px 1px 0 rgba(16, 163, 127, 0.3);
+        }
+        
+        /* ChatGPT Search Box */
+        .search-container {
+            background: #f5f3f0;
+            border: 3px solid #3d9970;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.08),
+                inset 0 1px 5px rgba(61, 153, 112, 0.05);
+        }
+        
+        .chatgpt-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .chatgpt-logo svg {
+            width: 50px;
+            height: 50px;
+        }
+        
+        .chatgpt-logo span {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.2rem;
+            color: #3d9970;
+            text-shadow: 1px 1px 0 #2d7a56;
+        }
+        
+        .search-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .search-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px 20px;
+            font-family: 'VT323', monospace;
+            font-size: 1.4rem;
+            background: #eae8e5;
+            border: 2px solid #3d9970;
+            border-radius: 25px;
+            color: #2d2d2d;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            box-shadow: 0 0 15px rgba(61, 153, 112, 0.3);
+            border-color: #4db585;
+        }
+        
+        .search-input::placeholder {
+            color: #888;
+        }
+        
+        .search-btn {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+            padding: 15px 30px;
+            background: linear-gradient(180deg, #3d9970 0%, #2d7a56 100%);
+            border: 3px solid #4db585;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            box-shadow: 
+                0 4px 0 #1f5c3f,
+                0 6px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 6px 0 #1f5c3f,
+                0 8px 12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .search-btn:active {
+            transform: translateY(2px);
+            box-shadow: 
+                0 2px 0 #1f5c3f,
+                0 3px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Explanation text */
+        .explanation {
+            background: #f5f3f0;
+            border-left: 4px solid #3d9970;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: left;
+            font-size: 1.4rem;
+            line-height: 1.6;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .explanation .highlight {
+            color: #2d7a56;
+            font-weight: bold;
+        }
+        
+        .explanation .warning {
+            color: #b54545;
+        }
+        
+        /* Footer messages */
+        .footer-message {
+            font-size: 1.5rem;
+            margin: 15px 0;
+            padding: 10px;
+        }
+        
+        .footer-message.hope {
+            color: #2d7a56;
+            animation: blink 1s step-end infinite;
+        }
+        
+        @keyframes blink {
+            50% { opacity: 0.7; }
+        }
+        
+        .footer-message.nice-day {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1rem;
+            color: #d4a84b;
+            text-shadow: 1px 1px 0 #9a7a35;
+            margin-top: 30px;
+        }
+        
+        /* Decorative elements */
+        .pixel-border {
+            height: 10px;
+            background: repeating-linear-gradient(
+                90deg,
+                #3d9970 0px,
+                #3d9970 10px,
+                transparent 10px,
+                transparent 20px
+            );
+            margin: 20px 0;
+        }
+        
+        /* Scanline effect */
+        .container::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.03) 0px,
+                rgba(0, 0, 0, 0.03) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            z-index: 1000;
+        }
+        
+        /* Link to ChatGPT */
+        .chatgpt-link {
+            color: #3d9970;
+            text-decoration: none;
+            border-bottom: 2px dashed #3d9970;
+            transition: all 0.3s ease;
+        }
+        
+        .chatgpt-link:hover {
+            color: #4db585;
+            border-bottom-style: solid;
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            .banner h1 {
+                font-size: 1.2rem;
+            }
+            
+            .chatgpt-logo span {
+                font-size: 0.9rem;
+            }
+            
+            .robot-art {
+                font-size: 0.5rem;
+            }
+            
+            .search-btn {
+                font-size: 0.6rem;
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Banner -->
+        <div class="banner">
+            <h1>🤖 AI IS YOUR BEST FRIEND 🤖</h1>
+            <p class="subtitle">[ AIYRBF.COM ]</p>
+        </div>
+        
+        <!-- Main Message -->
+        <div class="message-box">
+            <h2>...but it seems you haven't discovered it yet!</h2>
+        </div>
+        
+        <!-- Robot ASCII Art -->
+        <pre class="robot-art">
+        ╔══════════════════════════════════════╗
+        ║     ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄      ║
+        ║     █  ╔═══════════════════╗  █      ║
+        ║     █  ║   ●    ▄▄▄    ●   ║  █      ║
+        ║     █  ║       ╱   ╲       ║  █      ║
+        ║     █  ║       ╲___╱       ║  █      ║
+        ║     █  ╚═══════════════════╝  █      ║
+        ║     █▄▄▄▄▄▄▄▄▄█████▄▄▄▄▄▄▄▄▄█      ║
+        ║           ║║     ║║                  ║
+        ║      ╔════╝╚═════╝╚════╗             ║
+        ║      ║  C H A T G P T  ║             ║
+        ║      ╚═════════════════╝             ║
+        ╚══════════════════════════════════════╝
+        </pre>
+        
+        <div class="pixel-border"></div>
+        
+        <!-- ChatGPT Search Box -->
+        <div class="search-container">
+            <div class="chatgpt-logo">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.8956zm16.0993 3.8558L12.6 8.3829l2.02-1.1638a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.4046-.6813zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" fill="#10a37f"/>
+                </svg>
+                <span>ChatGPT</span>
+            </div>
+            <form class="search-box" id="searchForm">
+                <input type="text" class="search-input" id="searchQuery" placeholder="Ask ChatGPT anything..." autocomplete="off">
+                <button type="submit" class="search-btn">🔍 Ask ChatGPT</button>
+            </form>
+        </div>
+        
+        <div class="pixel-border"></div>
+        
+        <!-- Explanation -->
+        <div class="explanation">
+            <p>
+                <span class="warning">⚠️ Somebody thinks you are bothering people with questions that 
+                <a href="https://chat.openai.com" target="_blank" class="chatgpt-link">ChatGPT</a> 
+                could easily answer.</span>
+            </p>
+            <br>
+            <p>
+                This person sent you this link because they believe you're 
+                <span class="highlight">too lazy to ask AI on your own</span>. 
+                You're reading this, so... it's probably true! 🤷
+            </p>
+            <br>
+            <p>
+                AI assistants like ChatGPT can help you with:
+            </p>
+            <ul style="margin: 10px 0 0 30px; color: #2d7a56;">
+                <li>📝 Writing and editing text</li>
+                <li>💻 Coding and debugging</li>
+                <li>🔍 Research and explanations</li>
+                <li>🧮 Math and calculations</li>
+                <li>🌍 Translations and more!</li>
+            </ul>
+        </div>
+        
+        <!-- Footer Messages -->
+        <p class="footer-message hope">
+            > I hope you'll ask AI next time... 💚_
+        </p>
+        
+        <div class="pixel-border"></div>
+        
+        <p class="footer-message nice-day">
+            ★ HAVE A NICE DAY! ★
+        </p>
+    </div>
+    
+    <script>
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const query = document.getElementById('searchQuery').value.trim();
+            if (query) {
+                // Open ChatGPT with the query
+                const chatGPTUrl = 'https://chat.openai.com/?q=' + encodeURIComponent(query);
+                window.open(chatGPTUrl, '_blank');
+            } else {
+                // If no query, just open ChatGPT
+                window.open('https://chat.openai.com', '_blank');
+            }
+        });
+        
+        // Add retro typing effect to placeholder
+        const input = document.getElementById('searchQuery');
+        const placeholders = [
+            "Ask ChatGPT anything...",
+            "What's the meaning of life?",
+            "How do I center a div?",
+            "Explain quantum physics...",
+            "Write me a haiku..."
+        ];
+        let placeholderIndex = 0;
+        
+        setInterval(() => {
+            placeholderIndex = (placeholderIndex + 1) % placeholders.length;
+            input.placeholder = placeholders[placeholderIndex];
+        }, 3000);
+    </script>
+</body>
+</html>
